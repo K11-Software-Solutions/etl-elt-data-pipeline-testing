@@ -1,0 +1,111 @@
+name: Data pipeline tests
+
+# Clean mode must pass on both paths (ETL and ELT), dbt tests must pass, and defects mode must FAIL:
+# that last job proves the tests can actually catch the planted defects.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      perf_scale:
+        description: Volume for the performance test (10 = about 100,000 claims)
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  clean:
+    name: Clean mode (${{ matrix.path }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [etl, elt]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run every test (clean mode)
+        env:
+          PERF_SCALE: ${{ github.event.inputs.perf_scale || '10' }}
+          PERF_RESULT_FILE: results/perf-${{ matrix.path }}.json
+        run: |
+          mkdir -p results
+          python -m pytest --path ${{ matrix.path }} --mode clean --junitxml results/junit-${{ matrix.path }}.xml
+      - name: Add a summary to the job page
+        if: always()
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json, os, xml.etree.ElementTree as ET
+          path = "${{ matrix.path }}"
+          f = f"results/junit-{path}.xml"
+          if os.path.exists(f):
+              s = ET.parse(f).getroot().find("testsuite")
+              print(f"## Clean mode, {path.upper()} path\n\n{s.get('tests')} tests, {s.get('failures')} failures, {s.get('errors')} errors\n")
+          p = f"results/perf-{path}.json"
+          if os.path.exists(p):
+              r = json.load(open(p))
+              print(f"Performance: {r['rows_received']:,} rows in {r['seconds']} s ({r['rows_per_second']:,} rows/s), budget {r['budget_s']} s")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.path }}
+          path: results/
+          retention-days: 14
+
+  dbt:
+    name: dbt tests (ELT warehouse)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dbt.txt
+      - name: Build the warehouse with the ELT path
+        run: python -m pipeline all --path elt
+      - name: dbt build (models + tests)
+        working-directory: dbt
+        env:
+          DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+        run: dbt build --profiles-dir .
+
+  defects-are-caught:
+    name: Defects mode must fail (${{ matrix.path }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [etl, elt]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the tests with every defect switched on (failures expected)
+        run: |
+          set +e
+          python -m pytest --path ${{ matrix.path }} --mode defects -m "not performance" -q -p no:cacheprovider | tee defects.txt
+          code=${PIPESTATUS[0]}
+          echo "## Defects mode, ${{ matrix.path }} path" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 defects.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 0 ]; then
+            echo "Defects mode passed, so the tests did NOT catch the planted defects."; exit 1
+          fi
+          if [ "$code" -ne 1 ]; then
+            echo "pytest exit code $code means an error, not test failures."; exit 1
+          fi
+          echo "The tests failed as expected (pytest exit code $code)."

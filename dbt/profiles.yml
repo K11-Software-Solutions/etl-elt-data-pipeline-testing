@@ -1,0 +1,9 @@
+# dbt connects to the same DuckDB file the pipeline writes.
+# Override the location with:  DW_PATH=/some/where/claims_dw.duckdb dbt build --profiles-dir .
+claims_dw:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DW_PATH', '../warehouse/claims_dw.duckdb') }}"
+      threads: 1

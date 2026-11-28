@@ -1,0 +1,14 @@
+name: claims_dw
+version: "1.0.0"
+config-version: 2
+profile: claims_dw
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+models:
+  claims_dw:
+    gold:
+      +materialized: view

@@ -1,0 +1,522 @@
+{
+  "run_at": "2026-11-27T20:25:53",
+  "python": "3.11.0",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "runs": [
+    {
+      "path": "etl",
+      "mode": "clean",
+      "defects": null,
+      "exit_code": 0,
+      "tests": 59,
+      "failed": [],
+      "passed": 59,
+      "seconds": 31.7,
+      "performance": {
+        "path": "etl",
+        "scale": 10.0,
+        "rows_received": 104406,
+        "seconds": 5.8,
+        "rows_per_second": 17996,
+        "slowest_load_s": 1.21,
+        "budget_s": 120.0
+      }
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": null,
+      "exit_code": 1,
+      "tests": 59,
+      "failed": [
+        "test_01_completeness::test_loaded_plus_rejected_equals_received",
+        "test_01_completeness::test_no_staging_row_is_silently_dropped",
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_02_reconciliation::test_every_claim_amount_matches_to_the_cent",
+        "test_03_uniqueness::test_claim_id_is_unique_in_fact_claims",
+        "test_04_validity::test_fact_values_are_present_and_in_range",
+        "test_05_referential_integrity::test_no_orphan_members_in_fact",
+        "test_05_referential_integrity::test_no_orphan_providers_in_fact",
+        "test_05_referential_integrity::test_unknown_members_and_providers_are_rejected_not_loaded",
+        "test_06_transformation_rules::test_service_category_follows_the_reference_table",
+        "test_06_transformation_rules::test_service_category_follows_the_mapping_spec",
+        "test_06_transformation_rules::test_received_date_is_the_clients_local_date",
+        "test_06_transformation_rules::test_member_plan_on_the_fact_is_the_plan_on_the_service_date",
+        "test_07_incremental_cdc::test_adjusted_claims_hold_the_latest_version",
+        "test_07_incremental_cdc::test_late_arriving_claims_are_loaded",
+        "test_08_scd2::test_exactly_one_current_row_per_member",
+        "test_08_scd2::test_versions_have_no_overlaps_or_gaps",
+        "test_08_scd2::test_history_matches_the_member_snapshots",
+        "test_08_scd2::test_current_row_matches_the_latest_snapshot",
+        "test_08_scd2::test_history_rows_are_closed_the_day_before_the_change",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[stg_claims]",
+        "test_10_schema_drift::test_every_source_file_matches_the_feed_contract",
+        "test_10_schema_drift::test_the_pipeline_checked_and_accepted_every_file_schema",
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 28,
+      "seconds": 35.8,
+      "performance": {
+        "path": "etl",
+        "scale": 10.0,
+        "rows_received": 104406,
+        "seconds": 7.99,
+        "rows_per_second": 13063,
+        "slowest_load_s": 1.78,
+        "budget_s": 120.0
+      }
+    },
+    {
+      "path": "elt",
+      "mode": "clean",
+      "defects": null,
+      "exit_code": 0,
+      "tests": 59,
+      "failed": [],
+      "passed": 59,
+      "seconds": 27.7,
+      "performance": {
+        "path": "elt",
+        "scale": 10.0,
+        "rows_received": 104406,
+        "seconds": 3.21,
+        "rows_per_second": 32545,
+        "slowest_load_s": 0.44,
+        "budget_s": 120.0
+      }
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": null,
+      "exit_code": 1,
+      "tests": 59,
+      "failed": [
+        "test_01_completeness::test_loaded_plus_rejected_equals_received",
+        "test_01_completeness::test_no_staging_row_is_silently_dropped",
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_02_reconciliation::test_every_claim_amount_matches_to_the_cent",
+        "test_03_uniqueness::test_claim_id_is_unique_in_fact_claims",
+        "test_04_validity::test_fact_values_are_present_and_in_range",
+        "test_05_referential_integrity::test_no_orphan_members_in_fact",
+        "test_05_referential_integrity::test_no_orphan_providers_in_fact",
+        "test_05_referential_integrity::test_unknown_members_and_providers_are_rejected_not_loaded",
+        "test_06_transformation_rules::test_service_category_follows_the_reference_table",
+        "test_06_transformation_rules::test_service_category_follows_the_mapping_spec",
+        "test_06_transformation_rules::test_received_date_is_the_clients_local_date",
+        "test_06_transformation_rules::test_member_plan_on_the_fact_is_the_plan_on_the_service_date",
+        "test_07_incremental_cdc::test_adjusted_claims_hold_the_latest_version",
+        "test_07_incremental_cdc::test_late_arriving_claims_are_loaded",
+        "test_08_scd2::test_exactly_one_current_row_per_member",
+        "test_08_scd2::test_versions_have_no_overlaps_or_gaps",
+        "test_08_scd2::test_history_matches_the_member_snapshots",
+        "test_08_scd2::test_current_row_matches_the_latest_snapshot",
+        "test_08_scd2::test_history_rows_are_closed_the_day_before_the_change",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[stg_claims]",
+        "test_10_schema_drift::test_every_source_file_matches_the_feed_contract",
+        "test_10_schema_drift::test_the_pipeline_checked_and_accepted_every_file_schema",
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 28,
+      "seconds": 27.0,
+      "performance": {
+        "path": "elt",
+        "scale": 10.0,
+        "rows_received": 104406,
+        "seconds": 2.82,
+        "rows_per_second": 37018,
+        "slowest_load_s": 0.37,
+        "budget_s": 120.0
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D01",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_03_uniqueness::test_claim_id_is_unique_in_fact_claims",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[fact_claims]",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 49,
+      "seconds": 18.0,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D02",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_04_validity::test_fact_values_are_present_and_in_range",
+        "test_05_referential_integrity::test_no_orphan_members_in_fact",
+        "test_05_referential_integrity::test_no_orphan_providers_in_fact",
+        "test_05_referential_integrity::test_unknown_members_and_providers_are_rejected_not_loaded",
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month"
+      ],
+      "passed": 47,
+      "seconds": 15.8,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D03",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_06_transformation_rules::test_service_category_follows_the_reference_table",
+        "test_06_transformation_rules::test_service_category_follows_the_mapping_spec"
+      ],
+      "passed": 56,
+      "seconds": 15.4,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D04",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_06_transformation_rules::test_received_date_is_the_clients_local_date"
+      ],
+      "passed": 57,
+      "seconds": 13.0,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D05",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_02_reconciliation::test_every_claim_amount_matches_to_the_cent",
+        "test_07_incremental_cdc::test_adjusted_claims_hold_the_latest_version",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 51,
+      "seconds": 15.5,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D06",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_loaded_plus_rejected_equals_received",
+        "test_01_completeness::test_no_staging_row_is_silently_dropped",
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_07_incremental_cdc::test_late_arriving_claims_are_loaded",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[claims_rejects]",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 47,
+      "seconds": 16.9,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D07",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_every_claim_amount_matches_to_the_cent",
+        "test_07_incremental_cdc::test_adjusted_claims_hold_the_latest_version",
+        "test_07_incremental_cdc::test_late_arriving_claims_are_loaded",
+        "test_10_schema_drift::test_every_source_file_matches_the_feed_contract",
+        "test_10_schema_drift::test_the_pipeline_checked_and_accepted_every_file_schema",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 46,
+      "seconds": 16.9,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D08",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[stg_claims]",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[claims_rejects]"
+      ],
+      "passed": 56,
+      "seconds": 15.5,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D09",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_06_transformation_rules::test_member_plan_on_the_fact_is_the_plan_on_the_service_date",
+        "test_08_scd2::test_exactly_one_current_row_per_member",
+        "test_08_scd2::test_versions_have_no_overlaps_or_gaps",
+        "test_08_scd2::test_history_matches_the_member_snapshots",
+        "test_08_scd2::test_current_row_matches_the_latest_snapshot",
+        "test_08_scd2::test_history_rows_are_closed_the_day_before_the_change",
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 49,
+      "seconds": 14.9,
+      "performance": null
+    },
+    {
+      "path": "etl",
+      "mode": "defects",
+      "defects": "D10",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 55,
+      "seconds": 16.0,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D01",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_03_uniqueness::test_claim_id_is_unique_in_fact_claims",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[fact_claims]",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 49,
+      "seconds": 16.4,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D02",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_04_validity::test_fact_values_are_present_and_in_range",
+        "test_05_referential_integrity::test_no_orphan_members_in_fact",
+        "test_05_referential_integrity::test_no_orphan_providers_in_fact",
+        "test_05_referential_integrity::test_unknown_members_and_providers_are_rejected_not_loaded",
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month"
+      ],
+      "passed": 47,
+      "seconds": 15.5,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D03",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_06_transformation_rules::test_service_category_follows_the_reference_table",
+        "test_06_transformation_rules::test_service_category_follows_the_mapping_spec"
+      ],
+      "passed": 56,
+      "seconds": 16.2,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D04",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_06_transformation_rules::test_received_date_is_the_clients_local_date"
+      ],
+      "passed": 57,
+      "seconds": 13.2,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D05",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_02_reconciliation::test_every_claim_amount_matches_to_the_cent",
+        "test_07_incremental_cdc::test_adjusted_claims_hold_the_latest_version",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 51,
+      "seconds": 15.6,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D06",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_loaded_plus_rejected_equals_received",
+        "test_01_completeness::test_no_staging_row_is_silently_dropped",
+        "test_01_completeness::test_warehouse_holds_exactly_the_expected_claims",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_07_incremental_cdc::test_late_arriving_claims_are_loaded",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[claims_rejects]",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 47,
+      "seconds": 18.1,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D07",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_10_schema_drift::test_every_source_file_matches_the_feed_contract",
+        "test_10_schema_drift::test_the_pipeline_checked_and_accepted_every_file_schema"
+      ],
+      "passed": 56,
+      "seconds": 15.4,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D08",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[stg_claims]",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[claims_rejects]"
+      ],
+      "passed": 56,
+      "seconds": 16.9,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D09",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_01_completeness::test_loaded_plus_rejected_equals_received",
+        "test_01_completeness::test_reject_reasons_match_the_mapping_spec",
+        "test_01_completeness::test_fact_row_count_equals_distinct_accepted_claims",
+        "test_02_reconciliation::test_grand_total_paid_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_matches_the_source",
+        "test_02_reconciliation::test_paid_by_provider_staging_vs_warehouse",
+        "test_03_uniqueness::test_claim_id_is_unique_in_fact_claims",
+        "test_06_transformation_rules::test_member_plan_on_the_fact_is_the_plan_on_the_service_date",
+        "test_08_scd2::test_exactly_one_current_row_per_member",
+        "test_08_scd2::test_versions_have_no_overlaps_or_gaps",
+        "test_08_scd2::test_history_matches_the_member_snapshots",
+        "test_08_scd2::test_current_row_matches_the_latest_snapshot",
+        "test_08_scd2::test_history_rows_are_closed_the_day_before_the_change",
+        "test_09_idempotency::test_rerun_of_the_last_load_changes_nothing[fact_claims]",
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 41,
+      "seconds": 18.3,
+      "performance": null
+    },
+    {
+      "path": "elt",
+      "mode": "defects",
+      "defects": "D10",
+      "exit_code": 1,
+      "tests": 58,
+      "failed": [
+        "test_11_report_reconciliation::test_report_matches_the_warehouse_by_provider_and_month",
+        "test_11_report_reconciliation::test_report_grand_total_matches_the_source",
+        "test_11_report_reconciliation::test_report_uses_each_members_current_plan"
+      ],
+      "passed": 55,
+      "seconds": 17.7,
+      "performance": null
+    }
+  ],
+  "duckdb": "1.5.6"
+}

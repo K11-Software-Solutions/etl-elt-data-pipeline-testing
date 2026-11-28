@@ -1,0 +1,72 @@
+version: 2
+
+# The tables the pipeline builds, declared as dbt sources so dbt can test them.
+# Generic tests (unique, not_null, relationships, accepted_values) are one line each.
+sources:
+  - name: dw
+    schema: main
+    tables:
+      - name: stg_claims
+        description: Every received row, typed (silver).
+        columns:
+          - name: claim_id
+            tests: [not_null]
+          - name: load_date
+            tests: [not_null]
+
+      - name: claims_rejects
+        columns:
+          - name: reject_reason
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [DUPLICATE_IN_BATCH, MISSING_MEMBER_ID, INVALID_SERVICE_DATE, INVALID_AMOUNT,
+                             UNKNOWN_MEMBER, UNKNOWN_PROVIDER, UNKNOWN_POS]
+
+      - name: fact_claims
+        description: One row per claim, latest version (gold).
+        columns:
+          - name: claim_id
+            tests: [unique, not_null]      # Redshift would not enforce this; the test does
+          - name: claim_key
+            tests: [unique, not_null]
+          - name: member_key
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dw', 'dim_member')
+                    field: member_key
+          - name: provider_key
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dw', 'dim_provider')
+                    field: provider_key
+          - name: service_category
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: [TELEHEALTH, OFFICE, OUTPATIENT, URGENT_CARE, INPATIENT, EMERGENCY, LAB]
+          - name: paid_amount
+            tests: [not_null]
+
+      - name: dim_member
+        description: Members, SCD Type 2 on plan_code and state.
+        columns:
+          - name: member_key
+            tests: [unique, not_null]
+          - name: is_current
+            tests: [not_null]
+
+      - name: dim_provider
+        columns:
+          - name: provider_key
+            tests: [unique, not_null]
+          - name: provider_id
+            tests: [unique, not_null]
+
+      - name: load_audit
+      - name: rpt_claims_summary
