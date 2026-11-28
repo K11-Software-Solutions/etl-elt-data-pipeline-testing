@@ -126,3 +126,7 @@ Real runs on Windows 11, Python 3.11, DuckDB 1.5.6 ([`results/sample/summary.md`
 ## About
 
 Created by **Kavita Jadhav**, Founder & CEO of [K11 Software Solutions](https://github.com/K11-Software-Solutions) (K11 Tech Lab). Companion repos: [jmeter-performance-and-load-testing](https://github.com/K11-Software-Solutions/jmeter-performance-and-load-testing) and [k6-performance-and-load-testing](https://github.com/K11-Software-Solutions/k6-performance-and-load-testing).
+
+## License
+
+[MIT](LICENSE) © 2026 K11 Software Solutions. The code, tutorials and PDF guide may be used, copied and changed freely, including commercially, as long as the copyright notice is kept. The licence does not cover the K11 name or logo.
