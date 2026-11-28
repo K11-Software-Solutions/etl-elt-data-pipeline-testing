@@ -1,0 +1,9 @@
+pos_code,service_category,description
+02,TELEHEALTH,Telehealth provided other than in patient's home
+11,OFFICE,Office
+19,OUTPATIENT,Off campus outpatient hospital
+20,URGENT_CARE,Urgent care facility
+21,INPATIENT,Inpatient hospital
+22,OUTPATIENT,On campus outpatient hospital
+23,EMERGENCY,Emergency room - hospital
+81,LAB,Independent laboratory

@@ -1,0 +1,104 @@
+02:27:19  Running with dbt=1.10.23
+02:27:19  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+02:27:20  Registered adapter: duckdb=1.9.6
+02:27:21  Unable to do partial parsing because profile has changed
+02:27:23  Found 1 model, 29 data tests, 7 sources, 473 macros
+02:27:23  
+02:27:23  Concurrency: 1 threads (target='local')
+02:27:23  
+02:27:24  1 of 30 START test assert_loaded_plus_rejected_equals_received ................. [RUN]
+02:27:24  1 of 30 FAIL 4 assert_loaded_plus_rejected_equals_received ..................... [FAIL 4 in 0.06s]
+02:27:24  2 of 30 START test assert_no_staging_row_dropped ............................... [RUN]
+02:27:24  2 of 30 FAIL 6 assert_no_staging_row_dropped ................................... [FAIL 6 in 0.03s]
+02:27:24  3 of 30 START test assert_one_current_row_per_member ........................... [RUN]
+02:27:24  3 of 30 FAIL 77 assert_one_current_row_per_member .............................. [FAIL 77 in 0.03s]
+02:27:24  4 of 30 START test assert_scd2_no_overlaps ..................................... [RUN]
+02:27:24  4 of 30 FAIL 79 assert_scd2_no_overlaps ........................................ [FAIL 79 in 0.03s]
+02:27:24  5 of 30 START test source_accepted_values_dw_claims_rejects_reject_reason__DUPLICATE_IN_BATCH__MISSING_MEMBER_ID__INVALID_SERVICE_DATE__INVALID_AMOUNT__UNKNOWN_MEMBER__UNKNOWN_PROVIDER__UNKNOWN_POS  [RUN]
+02:27:24  5 of 30 PASS source_accepted_values_dw_claims_rejects_reject_reason__DUPLICATE_IN_BATCH__MISSING_MEMBER_ID__INVALID_SERVICE_DATE__INVALID_AMOUNT__UNKNOWN_MEMBER__UNKNOWN_PROVIDER__UNKNOWN_POS  [PASS in 0.03s]
+02:27:24  6 of 30 START test source_accepted_values_dw_fact_claims_service_category__TELEHEALTH__OFFICE__OUTPATIENT__URGENT_CARE__INPATIENT__EMERGENCY__LAB  [RUN]
+02:27:24  6 of 30 PASS source_accepted_values_dw_fact_claims_service_category__TELEHEALTH__OFFICE__OUTPATIENT__URGENT_CARE__INPATIENT__EMERGENCY__LAB  [PASS in 0.04s]
+02:27:24  7 of 30 START test source_not_null_dw_claims_rejects_reject_reason ............. [RUN]
+02:27:24  7 of 30 PASS source_not_null_dw_claims_rejects_reject_reason ................... [PASS in 0.03s]
+02:27:24  8 of 30 START test source_not_null_dw_dim_member_is_current .................... [RUN]
+02:27:24  8 of 30 PASS source_not_null_dw_dim_member_is_current .......................... [PASS in 0.03s]
+02:27:24  9 of 30 START test source_not_null_dw_dim_member_member_key .................... [RUN]
+02:27:24  9 of 30 PASS source_not_null_dw_dim_member_member_key .......................... [PASS in 0.03s]
+02:27:24  10 of 30 START test source_not_null_dw_dim_provider_provider_id ................ [RUN]
+02:27:24  10 of 30 PASS source_not_null_dw_dim_provider_provider_id ...................... [PASS in 0.03s]
+02:27:24  11 of 30 START test source_not_null_dw_dim_provider_provider_key ............... [RUN]
+02:27:24  11 of 30 PASS source_not_null_dw_dim_provider_provider_key ..................... [PASS in 0.03s]
+02:27:24  12 of 30 START test source_not_null_dw_fact_claims_claim_id .................... [RUN]
+02:27:24  12 of 30 PASS source_not_null_dw_fact_claims_claim_id .......................... [PASS in 0.03s]
+02:27:24  13 of 30 START test source_not_null_dw_fact_claims_claim_key ................... [RUN]
+02:27:24  13 of 30 PASS source_not_null_dw_fact_claims_claim_key ......................... [PASS in 0.03s]
+02:27:24  14 of 30 START test source_not_null_dw_fact_claims_member_key .................. [RUN]
+02:27:24  14 of 30 FAIL 25 source_not_null_dw_fact_claims_member_key ..................... [FAIL 25 in 0.03s]
+02:27:24  15 of 30 START test source_not_null_dw_fact_claims_paid_amount ................. [RUN]
+02:27:24  15 of 30 PASS source_not_null_dw_fact_claims_paid_amount ....................... [PASS in 0.03s]
+02:27:24  16 of 30 START test source_not_null_dw_fact_claims_provider_key ................ [RUN]
+02:27:24  16 of 30 FAIL 25 source_not_null_dw_fact_claims_provider_key ................... [FAIL 25 in 0.03s]
+02:27:24  17 of 30 START test source_not_null_dw_stg_claims_claim_id ..................... [RUN]
+02:27:24  17 of 30 PASS source_not_null_dw_stg_claims_claim_id ........................... [PASS in 0.03s]
+02:27:24  18 of 30 START test source_not_null_dw_stg_claims_load_date .................... [RUN]
+02:27:24  18 of 30 PASS source_not_null_dw_stg_claims_load_date .......................... [PASS in 0.03s]
+02:27:24  19 of 30 START test source_relationships_dw_fact_claims_member_key__member_key__source_dw_dim_member_  [RUN]
+02:27:24  19 of 30 PASS source_relationships_dw_fact_claims_member_key__member_key__source_dw_dim_member_  [PASS in 0.03s]
+02:27:24  20 of 30 START test source_relationships_dw_fact_claims_provider_key__provider_key__source_dw_dim_provider_  [RUN]
+02:27:24  20 of 30 PASS source_relationships_dw_fact_claims_provider_key__provider_key__source_dw_dim_provider_  [PASS in 0.04s]
+02:27:24  21 of 30 START test source_unique_dw_dim_member_member_key ..................... [RUN]
+02:27:24  21 of 30 PASS source_unique_dw_dim_member_member_key ........................... [PASS in 0.04s]
+02:27:24  22 of 30 START test source_unique_dw_dim_provider_provider_id .................. [RUN]
+02:27:24  22 of 30 PASS source_unique_dw_dim_provider_provider_id ........................ [PASS in 0.04s]
+02:27:24  23 of 30 START test source_unique_dw_dim_provider_provider_key ................. [RUN]
+02:27:24  23 of 30 PASS source_unique_dw_dim_provider_provider_key ....................... [PASS in 0.03s]
+02:27:24  24 of 30 START test source_unique_dw_fact_claims_claim_id ...................... [RUN]
+02:27:25  24 of 30 FAIL 72 source_unique_dw_fact_claims_claim_id ......................... [FAIL 72 in 0.03s]
+02:27:25  25 of 30 START test source_unique_dw_fact_claims_claim_key ..................... [RUN]
+02:27:25  25 of 30 PASS source_unique_dw_fact_claims_claim_key ........................... [PASS in 0.04s]
+02:27:25  26 of 30 SKIP relation main.gold_paid_by_provider_month ........................ [SKIP]
+02:27:25  27 of 30 SKIP test assert_report_matches_warehouse ............................. [SKIP]
+02:27:25  28 of 30 SKIP test not_null_gold_paid_by_provider_month_provider_id ............ [SKIP]
+02:27:25  29 of 30 SKIP test not_null_gold_paid_by_provider_month_service_month .......... [SKIP]
+02:27:25  30 of 30 SKIP test not_null_gold_paid_by_provider_month_total_paid ............. [SKIP]
+02:27:25  
+02:27:25  Finished running 29 data tests, 1 view model in 0 hours 0 minutes and 1.36 seconds (1.36s).
+02:27:25  
+02:27:25  Completed with 7 errors, 0 partial successes, and 0 warnings:
+02:27:25  
+02:27:25  Failure in test assert_loaded_plus_rejected_equals_received (tests\assert_loaded_plus_rejected_equals_received.sql)
+02:27:25    Got 4 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\tests\assert_loaded_plus_rejected_equals_received.sql
+02:27:25  
+02:27:25  Failure in test assert_no_staging_row_dropped (tests\assert_no_staging_row_dropped.sql)
+02:27:25    Got 6 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\tests\assert_no_staging_row_dropped.sql
+02:27:25  
+02:27:25  Failure in test assert_one_current_row_per_member (tests\assert_one_current_row_per_member.sql)
+02:27:25    Got 77 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\tests\assert_one_current_row_per_member.sql
+02:27:25  
+02:27:25  Failure in test assert_scd2_no_overlaps (tests\assert_scd2_no_overlaps.sql)
+02:27:25    Got 79 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\tests\assert_scd2_no_overlaps.sql
+02:27:25  
+02:27:25  Failure in test source_not_null_dw_fact_claims_member_key (models\sources.yml)
+02:27:25    Got 25 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\models\sources.yml\source_not_null_dw_fact_claims_member_key.sql
+02:27:25  
+02:27:25  Failure in test source_not_null_dw_fact_claims_provider_key (models\sources.yml)
+02:27:25    Got 25 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\models\sources.yml\source_not_null_dw_fact_claims_provider_key.sql
+02:27:25  
+02:27:25  Failure in test source_unique_dw_fact_claims_claim_id (models\sources.yml)
+02:27:25    Got 72 results, configured to fail if != 0
+02:27:25  
+02:27:25    compiled code at target\compiled\claims_dw\models\sources.yml\source_unique_dw_fact_claims_claim_id.sql
+02:27:25  
+02:27:25  Done. PASS=18 WARN=0 ERROR=7 SKIP=5 NO-OP=0 TOTAL=30
