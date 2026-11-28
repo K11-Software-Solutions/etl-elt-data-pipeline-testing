@@ -1,0 +1,18 @@
+{
+  "name": "claims_feed",
+  "version": 1,
+  "description": "Daily claims file delivered by a client to the lake. One CSV per client per day, with a header row.",
+  "path_pattern": "lake/claims/client={client}/{yyyy}/{mm}/{dd}/claims_{yyyymmdd}.csv",
+  "delimiter": ",",
+  "encoding": "utf-8",
+  "columns": [
+    {"name": "claim_id",         "type": "string",  "required": true,  "rule": "unique within a file; C + 9 digits"},
+    {"name": "member_id",        "type": "string",  "required": true,  "rule": "must exist in the member snapshot"},
+    {"name": "provider_id",      "type": "string",  "required": true,  "rule": "must exist in the provider file"},
+    {"name": "service_date",     "type": "date",    "required": true,  "rule": "MM/DD/YYYY; not after the load date"},
+    {"name": "place_of_service", "type": "string",  "required": true,  "rule": "two-digit CMS place-of-service code, see place_of_service_map.csv"},
+    {"name": "paid_amount",      "type": "decimal(12,2)", "required": true, "rule": "0 or more, at most 2 decimals"},
+    {"name": "received_at",      "type": "timestamp with offset", "required": true, "rule": "ISO 8601 in the client's local time, e.g. 2026-11-03T21:15:00-05:00"},
+    {"name": "updated_at",       "type": "timestamp (UTC)", "required": true, "rule": "YYYY-MM-DD HH:MM:SS, last change in the source system"}
+  ]
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+/lake/
+/warehouse/
+/reports/
+/work/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.venv/
+docs/pdf/guide.html
